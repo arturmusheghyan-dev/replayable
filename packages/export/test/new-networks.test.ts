@@ -10,6 +10,7 @@ import { exportProject } from '../src/pipeline/export-project.js';
 import {
   validateSnapchatArchive,
   validateSnapchatFiles,
+  validateSnapchatJavaScript,
 } from '../src/validation/networks/snapchat.js';
 
 vi.mock('../src/preparation/shared/load-compressed-module-loader.js', () => ({
@@ -286,4 +287,29 @@ it.each([false, true])('accepts Snapchat logging=%s with sending disabled', asyn
   const result = await exportProject(config, { projectRoot: root });
   expect(result.variants).toHaveLength(1);
   expect(basename(result.variants[0].file)).toBe('snapchat_default_en.zip');
+});
+
+it('ignores the marker when it only appears by chance inside embedded Base64 data', () => {
+  const data = `${'A'.repeat(300)}DasmraidAcn${'B'.repeat(300)}`;
+  expect(() =>
+    validateSnapchatJavaScript([`export const texture = "data:image/webp;base64,${data}";`]),
+  ).not.toThrow();
+  expect(() =>
+    validateSnapchatFiles([
+      {
+        path: 'index.html',
+        data: new TextEncoder().encode(html(`<script>inflate("${data}");</script>`)),
+      },
+      { path: 'config.json', data: new TextEncoder().encode('{"portrait":1}') },
+    ]),
+  ).not.toThrow();
+});
+
+it.each([
+  'if (window.mraid) { mraid.open(url); }',
+  'import("mraid.js");',
+  'const host = globalThis.MRAID;',
+  `const data = "${'A'.repeat(500)}"; mraid.addEventListener("ready", start);`,
+])('still rejects a real MRAID reference in Snapchat code: %s', (source) => {
+  expect(() => validateSnapchatJavaScript([source])).toThrow('must not contain mraid');
 });

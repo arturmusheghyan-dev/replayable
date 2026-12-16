@@ -30,6 +30,28 @@ banner, teaser tap, gameplay tap, automatic redirect and unknown sources. This o
 See [analytics context](../guide/studio-fork.md#frame-rate-effective-mute-and-store-attribution-preview-6)
 for the shared `avg_fps` and `audio_muted` event properties.
 
+## Startup screen
+
+Replayable shows a spinner, and the configured `loading.logo`, until the playable is ready. With
+the default `loading.dismiss: 'ready'` it disappears when `ready()` resolves. A canvas playable
+usually needs more time before its first frame, which leaves an empty screen in between. Set
+`loading.dismiss: 'manual'` and dismiss the screen after that frame:
+
+```ts
+await playable.ready();
+startGame();
+
+const remove = playable.postRender.add(() => {
+  remove();
+  playable.loading.dismiss();
+});
+```
+
+`dismiss()` fades the screen out and removes it. It is idempotent and safe with either policy and
+on networks that own the loading indicator. A manual screen covers the playable and receives
+pointer input until it is dismissed, so always dismiss it, including on the error path of your
+start-up code. Replayable applies no timeout.
+
 ## Assets, audio and time
 
 `loader.load('secondary')` explicitly loads deferred assets. Repeated bundle requests share the

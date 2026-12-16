@@ -15,6 +15,11 @@ export type {
   PlayableAudio,
   RuntimeAudioState,
 } from '#types/audio.js';
+export type {
+  PlayableLoading,
+  RuntimeLoadingConfig,
+  RuntimeLoadingDismissal,
+} from '#types/loading.js';
 export type { Localization } from '#types/localization.js';
 export type {
   EndCardAnimation,

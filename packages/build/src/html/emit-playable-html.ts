@@ -1,5 +1,6 @@
 import { writeFile } from 'node:fs/promises';
 
+import { loadLoadingLogo } from '#html/load-loading-logo.js';
 import { renderPlayableHtml } from '#html/render-playable-html.js';
 import type { BundleOutput } from '#types/bundle.js';
 import type { BuildContext } from '#types/context.js';
@@ -15,6 +16,7 @@ export async function emitPlayableHtml(context: BuildContext, bundle: BundleOutp
       host: `./${bundle.entries.host}`,
     },
     loadingIndicator: context.profile.loadingIndicator,
+    loadingLogo: await loadLoadingLogo(context),
     stylesheets: bundle.stylesheets.map((stylesheet) => `./${stylesheet}`),
   });
 

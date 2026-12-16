@@ -4,7 +4,7 @@ The maintained Studio engine is `arturmusheghyan-dev/replayable`, branch `main`.
 
 ## Distribution
 
-Studio consumers install exact GitHub Release archive URLs, not Git branches or upstream npm packages. The current release is `studio-preview.9`, package version `0.1.0-studio-preview.9`. It adds SDK-absent browser fallback while preserving preview 8 bounded export preparation, analytics and all network validation. Source manifests retain the upstream source version; only staged archive manifests receive the fork version and fixed internal archive URLs. All eleven public packages use one fork version, including Pixi. Archives are private for npm publication, but installable through their GitHub URLs.
+Studio consumers install exact GitHub Release archive URLs, not Git branches or upstream npm packages. The current release is `studio-preview.10`, package version `0.1.0-studio-preview.10`. It adds the optional startup screen and the Snapchat embedded-data check while preserving preview 9 browser fallback, bounded export preparation, analytics and all network validation. Source manifests retain the upstream source version; only staged archive manifests receive the fork version and fixed internal archive URLs. All eleven public packages use one fork version, including Pixi. Archives are private for npm publication, but installable through their GitHub URLs.
 
 Run frozen installation and `pnpm check`, the three example exports, and `pnpm packages:check` first. Commit/push the reviewed source to this fork's main and require CI's three platform checks to pass. From that clean, built commit run:
 
@@ -186,3 +186,22 @@ change. Adopt all eleven matching fork packages through exact release URLs. Temp
 main and template/gameplay adopt this release; other playables keep their existing pins.
 Keep studio-preview.8 available for rollback. Browser fallback testing does not certify
 acceptance by an ad network.
+
+## Startup screen and Snapchat embedded data (preview 10)
+
+The root `loading` configuration adds a logo to the framework loading indicator and lets a
+playable keep the screen until its first rendered frame. See the
+[configuration](../reference/config.md) and [runtime](../reference/runtime.md#startup-screen)
+references. The default is unchanged: no logo, removal at readiness. The logo is embedded in
+the document, so it counts toward every network's size limit. Host-owned loading states,
+currently Mintegral, are not affected.
+
+The Snapchat export no longer rejects a build because Base64 asset data spells "mraid" by
+chance. Unbroken Base64 runs of 200 characters or more are ignored by the check, in the readable
+modules and in the packaged files; real references are still rejected. Consumers that carried
+a local patch for this must remove it when adopting preview 10.
+
+Adopt all eleven matching fork packages through exact release URLs. `template/gameplay` is the
+initial adoption target; PL150 to PL155 and other playables keep their existing pins. Keep
+studio-preview.9 available for rollback, reverting the `loading` configuration together with
+the dependency pins.

@@ -87,8 +87,15 @@ export function validateSnapchatArchive(archive: Uint8Array): void {
   validateSize(archive.byteLength, 'ZIP');
 }
 
+/**
+ * Embedded assets and compressed modules are long unbroken Base64 runs, which spell the marker
+ * by chance in a few megabytes of data. A real MRAID reference always sits next to punctuation
+ * or whitespace, so it is never part of such a run and is still rejected.
+ */
+const ENCODED_DATA_RUN = /[A-Za-z0-9+/=]{200,}/gu;
+
 function rejectMraid(source: string): void {
-  if (source.toLowerCase().includes('mraid')) {
+  if (source.replace(ENCODED_DATA_RUN, '').toLowerCase().includes('mraid')) {
     throw new Error('Snapchat export must not contain mraid.');
   }
 }

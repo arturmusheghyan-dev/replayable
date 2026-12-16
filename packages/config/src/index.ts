@@ -71,6 +71,8 @@ export type {
   ReplayableCompletionInput,
   ReplayableConfig,
   ReplayableConfigInput,
+  ReplayableLoading,
+  ReplayableLoadingInput,
   ReplayableLocalization,
   ReplayableLocalizationInput,
   ReplayableNetwork,

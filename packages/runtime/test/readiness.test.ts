@@ -215,6 +215,7 @@ function createRuntimeDefinition(): RuntimeDefinition {
       controls: { persistentCta: true },
       endCard: { animation: 'continuous', interaction: 'full-screen' },
       id: 'default/preview/en',
+      loading: { dismiss: 'ready' },
       localization: { language: 'en' },
       network: 'preview',
       params: {

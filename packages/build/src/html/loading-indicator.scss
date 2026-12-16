@@ -2,9 +2,26 @@
   position: absolute;
   z-index: 1;
   display: grid;
+  gap: 1.5rem;
   pointer-events: none;
   inset: 0;
+  place-content: center;
   place-items: center;
+}
+
+// A manually dismissed screen covers the canvas and any DOM interface mounted
+// in the container until the playable has drawn.
+#{$replayable-loading-indicator-selector}[data-dismiss='manual'] {
+  z-index: 2147483647;
+  background-color: inherit;
+  pointer-events: auto;
+}
+
+#{$replayable-loading-indicator-selector} > img {
+  display: block;
+  max-width: min(60vw, 20rem);
+  max-height: 30vh;
+  object-fit: contain;
 }
 
 #{$replayable-loading-indicator-selector}::after {

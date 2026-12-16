@@ -42,7 +42,11 @@ export function renderPlayableHtml(
           ...networkScripts,
         ]),
         h('body', [
-          renderPlayableShell(resources.loadingIndicator),
+          renderPlayableShell({
+            dismiss: variant.loading.dismiss,
+            logo: resources.loadingLogo,
+            owner: resources.loadingIndicator,
+          }),
           ...initializationScripts,
           h('script', {
             'data-replayable-entry': 'application',

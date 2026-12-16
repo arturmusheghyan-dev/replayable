@@ -74,6 +74,7 @@ function createPlayableVariant(
     devtools: config.devtools,
     entry: config.entry,
     id: `${version}/${network}/${language}`,
+    loading: config.loading,
     localization,
     network,
     params: resolveParams(config.params, networkOverride.params, versionOverride.params),

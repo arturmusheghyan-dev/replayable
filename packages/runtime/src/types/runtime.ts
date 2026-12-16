@@ -10,6 +10,7 @@ import type { RuntimeControlsConfig } from '#types/controls.js';
 import type { RuntimeDevtoolsConfig } from '#types/devtools.js';
 import type { RuntimeEndCardConfig } from '#types/end-card.js';
 import type { AssetLoader } from '#types/loader.js';
+import type { PlayableLoading, RuntimeLoadingConfig } from '#types/loading.js';
 import type { Localization } from '#types/localization.js';
 import type {
   RuntimeOrientation,
@@ -41,6 +42,8 @@ export interface RuntimeConfig {
   readonly devtools: RuntimeDevtoolsConfig;
   readonly endCard: RuntimeEndCardConfig;
   readonly id: string;
+  /** Startup screen dismissal policy selected by the project. */
+  readonly loading: RuntimeLoadingConfig;
   readonly localization: RuntimeLocalizationConfig;
   readonly network: RuntimeNetwork;
   readonly params: Readonly<Record<string, RuntimeParamValue>>;
@@ -132,6 +135,8 @@ export interface Playable {
   readonly screen: Screen;
   /** Loads generated asset bundles and retains their runtime values. */
   readonly loader: AssetLoader;
+  /** Dismisses the startup screen when the project keeps it until the first frame. */
+  readonly loading: PlayableLoading;
   /** Resolves phrases from the translation dictionary loaded through `loader`. */
   readonly localization: Localization;
   /** Plays sounds through Replayable's capability-aware audio facade. */

@@ -43,6 +43,12 @@ export type ReplayableDevtools = ReplayableConfig['devtools'];
 /** Development tool shorthand accepted before defaults are applied. */
 export type ReplayableDevtoolsInput = ReplayableConfigInput['devtools'];
 
+/** Validated startup screen content and dismissal policy. */
+export type ReplayableLoading = ReplayableConfig['loading'];
+
+/** Startup screen configuration accepted before defaults are applied. */
+export type ReplayableLoadingInput = ReplayableConfigInput['loading'];
+
 /** Validated build languages and missing-translation fallback. */
 export type ReplayableLocalization = ReplayableConfig['localization'];
 

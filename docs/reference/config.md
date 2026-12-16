@@ -17,6 +17,7 @@ Use `replayableConfigSchema` for direct parsing and `createVariants(config)` to 
 | `params`          | Typed ad parameter definitions                                |
 | `audio`           | Audio capability                                              |
 | `backgroundColor` | First-paint background                                        |
+| `loading`         | Startup screen logo and dismissal policy                      |
 | `completion`      | Optional duration and inactivity timers in seconds            |
 | `controls`        | Preview control preferences subject to network policy         |
 | `devtools`        | Stats, sound-control and endcard-trigger preferences          |
@@ -26,6 +27,18 @@ Languages use valid, canonically unique BCP 47 tags. Version names begin with a 
 and use lowercase letters, digits, underscores or hyphens. A variant ID combines version,
 network and language. Version/network overrides accept asset exclusions, audio, completion and
 parameter values. A completion override can use `false` to disable an inherited timer.
+
+`loading.logo` is a project-relative PNG, JPEG, WebP or SVG image of at most 48 KiB. It is
+embedded in every exported document and shown above the spinner on `backgroundColor`, so keep it
+small. `loading.dismiss` defaults to `ready`, which removes the startup screen when primary assets
+have loaded. `manual` keeps an opaque screen until the playable calls
+[`playable.loading.dismiss()`](./runtime.md#startup-screen). Networks that display their own
+loading state, such as Mintegral, show neither the logo nor the spinner.
+
+```ts
+backgroundColor: '#00a6ff',
+loading: { logo: 'assets/loading-logo.png', dismiss: 'manual' },
+```
 
 Keep a complete configuration with the example's screen, asset and localization setup rather than
 copying a partial object without required fields. [DOM example configuration](https://github.com/replayablejs/replayable/blob/main/examples/basic-playable/replayable.config.ts)

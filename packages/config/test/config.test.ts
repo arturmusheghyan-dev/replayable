@@ -319,6 +319,7 @@ describe('Replayable config', () => {
       completion: {},
       devtools: { stats: false },
       entry: 'src/main.ts',
+      loading: { dismiss: 'ready' },
       localization: { fallback: 'en', languages: ['en', 'hy'] },
       name: 'basic-playable',
       networks: { preview: {} },
@@ -482,6 +483,7 @@ describe('Replayable config', () => {
         },
         backgroundColor: '#123456',
         entry: 'src/default.ts',
+        loading: { logo: ' assets/logo.png ', dismiss: 'manual' },
         localization: { fallback: 'en', languages: ['en', 'hy'] },
         name: 'renovation',
         networks: {
@@ -542,6 +544,7 @@ describe('Replayable config', () => {
       backgroundColor: '#123456',
       entry: 'src/default.ts',
       id: 'christmas/meta/en',
+      loading: { logo: 'assets/logo.png', dismiss: 'manual' },
       localization: { fallback: 'en', language: 'en' },
       network: 'meta',
       params: { difficulty: 2, theme: 'christmas' },
@@ -646,6 +649,16 @@ describe('Replayable config', () => {
         backgroundColor: 'purple',
         localization: { fallback: 'en', languages: ['en'] },
         name: 'invalid-background',
+        screen,
+        store,
+      }).success,
+    ).toBe(false);
+    expect(
+      replayableConfigSchema.safeParse({
+        assets,
+        loading: { dismiss: 'first-frame' },
+        localization: { fallback: 'en', languages: ['en'] },
+        name: 'invalid-loading',
         screen,
         store,
       }).success,

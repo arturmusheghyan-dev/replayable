@@ -31,6 +31,8 @@ export interface PlayableVariant {
   readonly devtools: Readonly<ReplayableConfig['devtools']>;
   readonly entry: string;
   readonly id: string;
+  /** Startup screen content and the moment Replayable removes it. */
+  readonly loading: Readonly<ReplayableConfig['loading']>;
   readonly localization: {
     readonly language: string;
     readonly fallback: string;

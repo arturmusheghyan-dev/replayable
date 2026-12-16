@@ -23,6 +23,7 @@ export function createRuntimeDefine(
       devtools: variant.devtools,
       endCard: profile.endCard,
       id: variant.id,
+      loading: { dismiss: variant.loading.dismiss },
       localization: variant.localization,
       network: variant.network,
       params: variant.params,

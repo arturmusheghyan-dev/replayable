@@ -1,5 +1,6 @@
 import { createServer, normalizePath, type ViteDevServer } from 'vite';
 
+import { loadLoadingLogo } from '#html/load-loading-logo.js';
 import type { DevelopmentContext } from '#types/context.js';
 import { createDevelopmentViteConfig } from '#vite/create-development-vite-config.js';
 import { createPlayableEntries } from '#vite/create-playable-entries.js';
@@ -10,6 +11,7 @@ import { createPlayableHtmlPlugin } from './plugins/playable-html.js';
 /** Starts Vite for one resolved playable variant and its authored browser entry. */
 export async function createDevelopmentServer(context: DevelopmentContext): Promise<ViteDevServer> {
   const entries = createPlayableEntries(context, 'serve');
+  const loadingLogo = await loadLoadingLogo(context);
   const viteConfig = createDevelopmentViteConfig({
     entries,
     projectRoot: context.projectRoot,
@@ -23,6 +25,7 @@ export async function createDevelopmentServer(context: DevelopmentContext): Prom
         },
         head: context.profile.htmlHead,
         loadingIndicator: context.profile.loadingIndicator,
+        loadingLogo,
         stylesheets: [],
       }),
       createDevelopmentReporterPlugin(context.projectRoot),

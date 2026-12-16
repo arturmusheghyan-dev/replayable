@@ -6,6 +6,7 @@ import { createAssetLoader } from '#loader/create-asset-loader.js';
 import { createLocalization } from '#localization/create-localization.js';
 import { createScreen } from '#screen/create-screen.js';
 import { applyScreenFrame } from '#shell/apply-screen-frame.js';
+import { createPlayableLoading } from '#shell/create-playable-loading.js';
 import { installInteractionGuards } from '#shell/install-interaction-guards.js';
 import { resolvePlayableShell } from '#shell/resolve-playable-shell.js';
 import { createTimers } from '#timers/create-timers.js';
@@ -30,6 +31,7 @@ export function createRuntime({ adapter, assets, definition }: CreateRuntimeOpti
   const { assetMode, config, storeUrl } = definition;
   const shell = resolvePlayableShell();
   const loader = createAssetLoader(assets, assetMode);
+  const loadingScreen = createPlayableLoading(shell.loadingIndicator, config.loading.dismiss);
   const runtimeState = createRuntimeState(config);
   const screen = createScreen(config.screen, shell.root);
   const localization = createLocalization(config.localization, loader);
@@ -72,6 +74,7 @@ export function createRuntime({ adapter, assets, definition }: CreateRuntimeOpti
     container: shell.container,
     screen,
     loader,
+    loading: loadingScreen.loading,
     localization,
     audio,
     analytics,
@@ -140,7 +143,7 @@ export function createRuntime({ adapter, assets, definition }: CreateRuntimeOpti
 
     await loader.load('primary');
 
-    shell.loadingIndicator?.remove();
+    loadingScreen.handleReady();
     runtimeReady = true;
     if (runtimeState.get().visible) {
       analytics.start();

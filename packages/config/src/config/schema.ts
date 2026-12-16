@@ -10,6 +10,7 @@ import { completionSchema } from './schemas/completion.js';
 import { controlsSchema } from './schemas/controls.js';
 import { devtoolsSchema } from './schemas/devtools.js';
 import { exportSchema } from './schemas/export.js';
+import { loadingSchema } from './schemas/loading.js';
 import { localizationSchema } from './schemas/localization.js';
 import { paramsSchema } from './schemas/params.js';
 import { screenSchema } from './schemas/screen.js';
@@ -38,6 +39,7 @@ export const replayableConfigSchema = z
     devtools: devtoolsSchema,
     entry: requiredStringSchema.default('src/main.ts'),
     export: exportSchema,
+    loading: loadingSchema,
     localization: localizationSchema,
     name: requiredStringSchema,
     networks: networksSchema,

@@ -16,5 +16,7 @@ export interface PlayableHtmlResources {
   /** Scripts that prepare the private runtime scope in development and production. */
   readonly initializers?: PlayableHtmlInitializers;
   readonly loadingIndicator: LoadingIndicatorOwner;
+  /** Data URL of the configured startup logo, already read from the project. */
+  readonly loadingLogo?: string | undefined;
   readonly stylesheets: readonly string[];
 }
